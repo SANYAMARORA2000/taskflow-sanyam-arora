@@ -17,7 +17,7 @@ export default function Navbar() {
           TaskFlow
         </Link>
         <div className="navbar-right flex items-center gap-3">
-          <span className="navbar-user text-sm text-muted">{user?.email}</span>
+          <span className="navbar-user text-sm text-muted">{user?.name}</span>
           <button
             type="button"
             className="btn btn-secondary btn-sm theme-toggle"

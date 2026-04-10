@@ -32,8 +32,8 @@ A task management web app built as a frontend-only assignment. Manages projects 
 ### Option 1 — Docker (recommended)
 
 ```bash
-git clone <repo-url>
-cd taskflow
+git clone https://github.com/SANYAMARORA2000/taskflow-sanyam-arora.git
+cd taskflow-sanyam-arora
 docker compose up
 ```
 
@@ -85,11 +85,16 @@ All authenticated endpoints require `Authorization: Bearer <token>` header.
 **Shortcuts taken:**
 - Mock data resets on refresh (no IndexedDB/localStorage persistence)
 - Token validation is simplified (base64 of user ID, not real JWT with signature)
+- MSW runs in production build intentionally — this is a frontend-only app with no real backend, so the service worker mock is the permanent API layer
 - No unit or integration tests
+
+**Implemented bonus features:**
+- Drag-and-drop between task columns with optimistic updates and revert on failure
+- Dark mode toggle that persists across sessions via localStorage
+- Status filter on project detail page
 
 **With more time:**
 - Add React Query for data fetching, caching, and background refetching
-- Add drag-and-drop between task columns (react-beautiful-dnd)
 - Add due dates and task assignment to other users
 - Write component tests with Vitest + Testing Library
 - Add proper JWT signing even in the mock layer

@@ -22,6 +22,7 @@ export default function ProjectDetailPage() {
 
   const [projectName, setProjectName] = useState('');
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [filterStatus, setFilterStatus] = useState<Task['status'] | 'all'>('all');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -164,9 +165,23 @@ export default function ProjectDetailPage() {
           </button>
           <h1>{projectName}</h1>
         </div>
-        <button type="button" className="btn btn-primary" onClick={openCreateModal}>
-          New Task
-        </button>
+        <div className="flex items-center gap-3">
+          <select
+            className="input"
+            value={filterStatus}
+            onChange={(e) => setFilterStatus(e.target.value as Task['status'] | 'all')}
+            aria-label="Filter tasks by status"
+            style={{ width: 'auto' }}
+          >
+            <option value="all">All Statuses</option>
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+          <button type="button" className="btn btn-primary" onClick={openCreateModal}>
+            New Task
+          </button>
+        </div>
       </div>
 
       {error && <ErrorMessage message={error} />}
@@ -178,7 +193,7 @@ export default function ProjectDetailPage() {
       ) : (
         <DragDropContext onDragEnd={handleDragEnd}>
           <div className="task-columns">
-            {STATUS_COLUMNS.map((column) => {
+            {STATUS_COLUMNS.filter((col) => filterStatus === 'all' || col.key === filterStatus).map((column) => {
               const columnTasks = tasks.filter((t) => t.status === column.key);
               return (
                 <section key={column.key} className="task-column" aria-label={`${column.label} tasks`}>
