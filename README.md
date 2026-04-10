@@ -16,7 +16,7 @@ A task management web app built as a frontend-only assignment. Manages projects 
 ![Projects list dark mode](screenshots/projects.png)
 
 ### Projects — Light Mode
-![Projects list light mode](screenshots/light mode.png)
+![Projects list light mode](screenshots/light-mode.png)
 
 ### Project Detail — Kanban Board
 ![Project detail with kanban columns](screenshots/project-detail.png)
